@@ -55,9 +55,20 @@
     <main>
       <section class="hero section" id="home">
         <div class="hero__headline">
-          <p class="eyebrow">GAMING SINCE 2008</p>
+          <p class="eyebrow">MISSION CONTROL // GAMING SINCE 2008</p>
           <h2>THE STREAM IS<br><span>THE EXPERIENCE.</span></h2>
           <p>Unfiltered gameplay, real connection and the kind of persistence you cannot manufacture.</p>
+        </div>
+
+        <div class="mission-strip" aria-label="Next stream countdown">
+          <div><span class="signal-dot" id="missionSignal"></span><b id="missionStatus">Signal check</b></div>
+          <div class="countdown" id="streamCountdown" aria-live="polite">
+            <span><b id="countDays">00</b><small>Days</small></span>
+            <span><b id="countHours">00</b><small>Hours</small></span>
+            <span><b id="countMinutes">00</b><small>Minutes</small></span>
+            <span><b id="countSeconds">00</b><small>Seconds</small></span>
+          </div>
+          <p>Next scheduled deployment // 11 AM Pacific</p>
         </div>
 
         <article class="broadcast-card">
@@ -90,6 +101,36 @@
         </div>
       </section>
 
+      <section class="field-report section" aria-label="IcyEuro featured content and milestones">
+        <div class="section-heading">
+          <div><p class="eyebrow">CURRENT OBJECTIVES</p><h2>THE NEXT<br><span>LEVEL.</span></h2></div>
+          <p>Every stream creates another chance to grow the squad, sharpen the game and build something that lasts.</p>
+        </div>
+        <div class="field-grid">
+          <a class="featured-drop" href="https://youtu.be/zUQZ79uz6jM" data-youtube="zUQZ79uz6jM">
+            <img src="https://i.ytimg.com/vi/zUQZ79uz6jM/maxresdefault.jpg" alt="Featured IcyEuro video">
+            <span class="featured-drop__shade"></span>
+            <div class="featured-drop__copy">
+              <p class="eyebrow">FEATURED DROP</p>
+              <h3>THE FULL ICYEURO EXPERIENCE.</h3>
+              <span class="watch-command">Watch inside the Icyverse <i class="icon-arrow" aria-hidden="true"></i></span>
+            </div>
+          </a>
+          <div class="objective-stack">
+            <article class="milestone-card">
+              <p class="eyebrow">ROAD TO 250</p>
+              <div class="milestone-number"><strong>124</strong><span>/ 250 Twitch followers</span></div>
+              <div class="progress-track" aria-label="124 of 250 Twitch followers"><span style="width:49.6%"></span></div>
+              <p>126 more squad members until the next checkpoint.</p>
+            </article>
+            <a class="weekly-clip" href="https://www.youtube.com/shorts/0xOE1g4Yk6c" data-youtube="0xOE1g4Yk6c">
+              <img src="https://i.ytimg.com/vi/0xOE1g4Yk6c/hqdefault.jpg" alt="IcyEuro clip of the week">
+              <div><p class="eyebrow">CLIP OF THE WEEK</p><h3>One moment. No second take.</h3><span>Run the clip <i class="icon-arrow" aria-hidden="true"></i></span></div>
+            </a>
+          </div>
+        </div>
+      </section>
+
       <section class="clips section" id="clips">
         <div class="section-heading">
           <div><p class="eyebrow">ICYEURO ON YOUTUBE</p><h2>CAUGHT IN<br><span>THE MOMENT.</span></h2></div>
@@ -114,7 +155,7 @@
           </a>
           <a class="clip-card clip-card--short" href="https://www.youtube.com/shorts/zxvy9HzklAc" data-youtube="zxvy9HzklAc">
             <div class="clip-card__image"><img src="https://i.ytimg.com/vi/zxvy9HzklAc/hqdefault.jpg" alt="IcyEuro YouTube Short thumbnail"><span class="play" aria-hidden="true"><span class="play-triangle"></span></span></div>
-            <div><span>ICY SHORT</span><h3>Caught in the chaos.</h3><p>Watch the Short</p></div>
+            <div><span>ICY SHORT</span><h3>Caught in the moment.</h3><p>Watch the Short</p></div>
           </a>
           <a class="clip-card clip-card--short" href="https://www.youtube.com/shorts/kECweY3FaJE" data-youtube="kECweY3FaJE">
             <div class="clip-card__image"><img src="https://i.ytimg.com/vi/kECweY3FaJE/hqdefault.jpg" alt="IcyEuro YouTube Short thumbnail"><span class="play" aria-hidden="true"><span class="play-triangle"></span></span></div>
@@ -170,10 +211,23 @@
       </section>
     </main>
 
-    <footer>
-      <img src="assets/IcyEurologo.png" alt="IcyEuro">
-      <p>Powered by <a href="https://stupidmfs.com" target="_blank" rel="noopener">Stupid MFs</a></p>
-      <p>Brand direction by The Communiti</p>
+    <footer class="icy-footer">
+      <div class="footer-callout">
+        <p class="eyebrow">THE ICYVERSE NEVER CLOCKS OUT</p>
+        <h2>THE STREAM ENDS.<br><span>THE ICYVERSE CONTINUES.</span></h2>
+        <a class="primary-button footer-cta" href="https://twitch.tv/icyeuro" target="_blank" rel="noopener">Join the next stream <i class="icon-arrow" aria-hidden="true"></i></a>
+      </div>
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <img src="assets/IcyEurologo.png" alt="IcyEuro">
+          <p>Unfiltered gaming, genuine connection and a comeback being built in public.</p>
+          <div class="footer-signal" id="footerSignal"><span class="signal-dot"></span><div><b id="footerStatus">Checking Twitch signal</b><small id="footerStatusMeta">Stand by</small></div></div>
+        </div>
+        <div class="footer-column"><h3>Explore</h3><a href="#home">Home</a><a href="#clips">Clips</a><a href="#story">About</a><a href="#schedule">Schedule</a><a href="#connect">Connect</a></div>
+        <div class="footer-column"><h3>Watch</h3><a href="https://twitch.tv/icyeuro" target="_blank" rel="noopener">Twitch</a><a href="https://youtube.com/@IcyEuroGaming" target="_blank" rel="noopener">YouTube</a><a href="https://kick.com/IcyEuro" target="_blank" rel="noopener">Kick</a></div>
+        <div class="footer-column footer-column--social"><h3>Follow</h3><a href="https://instagram.com/IcyEuroGaming" target="_blank" rel="noopener">Instagram <span>@IcyEuroGaming</span></a><a href="https://tiktok.com/@IcyEuro" target="_blank" rel="noopener">TikTok <span>@IcyEuro</span></a><a href="https://x.com/IcyEuro" target="_blank" rel="noopener">X <span>@IcyEuro</span></a></div>
+      </div>
+      <div class="footer-bottom"><p>© <span id="footerYear"></span> IcyEuro. All rights reserved.</p><p>Powered by <a href="https://stupidmfs.com" target="_blank" rel="noopener">Stupid MFs</a></p><p>Brand direction and management by <a href="https://thecommuniti.com" target="_blank" rel="noopener">The Communiti</a></p></div>
     </footer>
   </div>
 
