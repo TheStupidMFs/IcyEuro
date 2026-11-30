@@ -60,13 +60,9 @@ function mountPlayer({live=false,videoId=null}={}){
   document.querySelector('.signal-dot').classList.toggle('is-live',live);
 }
 function syncSignal({live=false,label='IcyEuro on Twitch',meta='Live and recent broadcasts'}={}){
-  const mission=document.querySelector('.mission-strip');
-  const missionStatus=document.getElementById('missionStatus');
   const footer=document.getElementById('footerSignal');
   const footerStatus=document.getElementById('footerStatus');
   const footerMeta=document.getElementById('footerStatusMeta');
-  if(mission) mission.classList.toggle('is-live',live);
-  if(missionStatus) missionStatus.textContent=live?'Live transmission active':label;
   if(footer) footer.classList.toggle('is-live',live);
   if(footerStatus) footerStatus.textContent=live?'IcyEuro is live now':label;
   if(footerMeta) footerMeta.textContent=meta;
@@ -128,27 +124,6 @@ async function loadBroadcast(){
 }
 loadBroadcast();
 
-function nextPacificStream(){
-  const now=new Date();
-  const parts=new Intl.DateTimeFormat('en-US',{timeZone:'America/Los_Angeles',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).formatToParts(now).reduce((acc,part)=>{acc[part.type]=part.value;return acc;},{});
-  const pacificAsUTC=Date.UTC(Number(parts.year),Number(parts.month)-1,Number(parts.day),Number(parts.hour),Number(parts.minute),Number(parts.second));
-  let targetPacific=Date.UTC(Number(parts.year),Number(parts.month)-1,Number(parts.day),11,0,0);
-  if(pacificAsUTC>=targetPacific) targetPacific+=86400000;
-  return Date.now()+(targetPacific-pacificAsUTC);
-}
-let countdownTarget=nextPacificStream();
-function updateCountdown(){
-  let remaining=Math.max(0,countdownTarget-Date.now());
-  if(remaining===0){countdownTarget=nextPacificStream();remaining=countdownTarget-Date.now();}
-  const days=Math.floor(remaining/86400000);
-  const hours=Math.floor((remaining%86400000)/3600000);
-  const minutes=Math.floor((remaining%3600000)/60000);
-  const seconds=Math.floor((remaining%60000)/1000);
-  const values={countDays:days,countHours:hours,countMinutes:minutes,countSeconds:seconds};
-  Object.entries(values).forEach(([id,value])=>{const node=document.getElementById(id);if(node) node.textContent=String(value).padStart(2,'0');});
-}
-updateCountdown();
-setInterval(updateCountdown,1000);
 const footerYear=document.getElementById('footerYear');
 if(footerYear) footerYear.textContent=new Date().getFullYear();
 
