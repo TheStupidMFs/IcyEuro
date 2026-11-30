@@ -32,9 +32,27 @@ function twitchParent(){
   const host=location.hostname;
   return host==='localhost'?'localhost':host;
 }
+function applyLivePresence(live){
+  const pill=document.getElementById('statusPill');
+  const label=document.getElementById('broadcastLabel');
+  if(pill){
+    pill.classList.toggle('is-live',live);
+    pill.querySelector('b').textContent=live?'LIVE NOW':'IcyEuro on Twitch';
+  }
+  if(label) label.textContent=live?'IcyEuro is live now':'Watch the IcyEuro channel';
+  syncSignal({live,label:live?'Live now':'IcyEuro on Twitch',meta:live?'Live transmission active':'Follow to catch the next transmission'});
+}
 function mountPlayer({live=false,videoId=null}={}){
   const root=document.getElementById('twitchPlayer');
   const parent=encodeURIComponent(twitchParent());
+  if(!videoId&&window.Twitch&&window.Twitch.Player){
+    root.innerHTML='';
+    const player=new Twitch.Player('twitchPlayer',{width:'100%',height:'100%',channel:'icyeuro',parent:[twitchParent()],autoplay:false,muted:true});
+    player.addEventListener(Twitch.Player.ONLINE,()=>applyLivePresence(true));
+    player.addEventListener(Twitch.Player.OFFLINE,()=>applyLivePresence(false));
+    if(live) applyLivePresence(true);
+    return;
+  }
   const src=videoId
     ? `https://player.twitch.tv/?video=${encodeURIComponent(videoId)}&parent=${parent}&autoplay=false`
     : `https://player.twitch.tv/?channel=icyeuro&parent=${parent}&autoplay=false`;
